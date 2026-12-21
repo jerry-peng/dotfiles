@@ -34,7 +34,9 @@ return {
         -- sets working directory to git root automatically
         "ahmedkhalf/project.nvim", -- project management
         config = function()
-            require("project_nvim").setup()
+            require("project_nvim").setup({
+                detection_methods = { "pattern" },
+            })
         end,
     },
 

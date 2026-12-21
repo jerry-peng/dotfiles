@@ -45,7 +45,8 @@ M.formatters = {
     "clang-format", -- C/C++/Java/JavaScript/JSON/Objective-C/Protobuf/C#
     "stylua", -- Lua
     "prettierd", -- HTML/CSS/JavaScript/TypeScript/JSX/TSX/Vue/JSON/YAML/Markdown/etc
-    "fourmolu", -- Haskell
+    -- pinned version until Mason registry fix artifact URL
+    { "fourmolu", version = "v0.19.0.1" }, -- Haskell
     "shfmt", -- Shell
     "sql-formatter", -- SQL
     "yamlfmt", -- YAML
