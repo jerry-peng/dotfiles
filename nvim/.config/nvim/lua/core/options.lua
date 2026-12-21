@@ -78,16 +78,19 @@ opt.tabstop = 4
 opt.shiftwidth = 4
 opt.softtabstop = 4
 opt.shiftround = true -- Round indent to multiple of 'shiftwidth'
-opt.formatoptions = opt.formatoptions
-    - "a" -- disable auto formatting
-    - "t" -- disable auto-wrap
-    + "c" -- enable auto-wrap comments
-    + "q" -- enable formatting comments w/ gq
-    - "o" -- disable auto-insert comment leader after hitting 'o' or 'O' in normal mode
-    + "r" -- enable auto-insert comment leader when pressing enter in insert mode.
-    + "n" -- recognize numbered lists using 'formatlistpat' option
-    + "j" -- remove comment leader when joining lines
-    - "2" -- disable indent first line in paragraph
+opt.formatoptions:remove({
+    "a", -- disable auto formatting
+    "t", -- disable auto-wrap
+    "o", -- disable auto-insert comment leader after hitting 'o' or 'O' in normal mode
+    "2", -- disable indent first line in paragraph
+})
+opt.formatoptions:append({
+    "c", -- enable auto-wrap comments
+    "q", -- enable formatting comments w/ gq
+    "r", -- enable auto-insert comment leader when pressing enter in insert mode.
+    "n", -- recognize numbered lists using 'formatlistpat' option
+    "j", -- remove comment leader when joining lines
+})
 
 -- Shada file
 opt.shada = "'200,<10000,s100,/10000,:1000,n~/.config/nvim/.shada"
